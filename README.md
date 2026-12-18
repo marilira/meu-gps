@@ -1,16 +1,76 @@
-# React + Vite
+# 📍 Meu GPS
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicação web desenvolvida com React que utiliza a **Geolocation API** do navegador para identificar a localização atual do usuário e apresentá-la em um mapa interativo.
 
-Currently, two official plugins are available:
+O projeto permite visualizar coordenadas geográficas, precisão da localização e cidade identificada, proporcionando uma interface simples e intuitiva para acompanhar sua posição.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## ✨ Funcionalidades
 
-## React Compiler
+- **Obter localização:** identifica a posição atual utilizando a Geolocation API.
+- **Mapa interativo:** exibe a localização em um mapa do OpenStreetMap.
+- **Marcador de posição:** indica visualmente onde o usuário está.
+- **Círculo de precisão:** representa a margem de precisão informada pelo navegador.
+- **Coordenadas geográficas:** exibe latitude e longitude.
+- **Identificação da cidade:** utiliza geocodificação reversa para identificar a cidade a partir das coordenadas.
+- **Controles do mapa:** permite aumentar e diminuir o zoom e centralizar a localização.
+- **Atualização de localização:** permite solicitar uma nova posição a qualquer momento.
+- **Status do GPS:** apresenta os estados de carregamento, sucesso e erro.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠️ Tecnologias utilizadas
 
-## Expanding the ESLint configuration
+- **React:** construção da interface e gerenciamento de estados.
+- **Vite:** ferramenta de desenvolvimento e build.
+- **Tailwind CSS:** estilização da aplicação.
+- **Leaflet:** biblioteca de mapas interativos.
+- **React Leaflet:** integração do Leaflet com React.
+- **Lucide React:** biblioteca de ícones.
+- **Geolocation API:** obtenção das coordenadas geográficas do usuário.
+- **OpenStreetMap:** fornecimento dos dados do mapa.
+- **Nominatim:** serviço utilizado para identificar a cidade a partir das coordenadas.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 🚀 Como executar o projeto
+
+### Pré-requisitos
+
+- Node.js instalado.
+- npm instalado.
+
+### Instalação
+
+Clone o repositório:
+
+```bash
+git clone URL_DO_REPOSITORIO
+```
+
+Acesse a pasta do projeto:
+
+```bash
+cd meu-gps
+```
+
+Instale as dependências:
+
+```bash
+npm install
+```
+
+Inicie o servidor de desenvolvimento:
+
+```bash
+npm run dev
+```
+
+A aplicação estará disponível no endereço informado pelo Vite no terminal.
+
+## 📌 Observações
+
+- O navegador precisa ter permissão para acessar a localização do dispositivo.
+- A Geolocation API exige um contexto seguro, como HTTPS ou localhost.
+- A precisão da localização depende do dispositivo, do navegador e dos serviços de localização disponíveis.
+- A identificação da cidade depende da disponibilidade do serviço Nominatim.
+- Os dados cartográficos são fornecidos pelo OpenStreetMap.
+
+## 🎯 Objetivo do projeto
+
+O Meu GPS foi desenvolvido como um projeto prático para estudar e aplicar conceitos de desenvolvimento web, integração com APIs do navegador, gerenciamento de estados no React e utilização de bibliotecas de mapas.
