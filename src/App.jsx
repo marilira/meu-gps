@@ -88,24 +88,24 @@ function App() {
   }
 
   return (
-    <main className="flex h-screen min-h-[600px] flex-col overflow-hidden bg-slate-100">
+    <main className="flex h-screen min-h-600px flex-col overflow-hidden bg-slate-100">
       <Header status={status} />
 
       <section className="relative min-h-0 flex-1">
         <Map location={location} />
 
-        <div className="absolute left-4 top-4 z-[500] w-[calc(100%-2rem)] max-w-sm">
+        <div className="absolute left-4 top-4 z-500 w-[calc(100%-2rem)] max-w-sm">
           <LocationInfo location={location} />
         </div>
 
-        <div className="absolute bottom-4 left-4 z-[500] w-[calc(100%-2rem)] max-w-md">
+        <div className="absolute bottom-4 left-4 z-500 w-[calc(100%-2rem)] max-w-md">
           <GPSStatus status={status} error={error} />
         </div>
 
         <button
           onClick={getLocation}
           disabled={status === "loading"}
-          className="absolute bottom-4 right-4 z-[500] flex cursor-pointer items-center gap-3 rounded-2xl bg-violet-800 px-5 py-4 font-semibold text-white shadow-lg transition hover:bg-violet-900 disabled:cursor-not-allowed disabled:opacity-70"
+          className="absolute bottom-4 right-4 z-500 flex cursor-pointer items-center gap-3 rounded-2xl bg-violet-800 px-5 py-4 font-semibold text-white shadow-lg transition hover:bg-violet-900 disabled:cursor-not-allowed disabled:opacity-70"
         >
           <RefreshCw
             size={22}

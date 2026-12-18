@@ -5,7 +5,7 @@ export default function Header({ status }) {
   const isLoading = status === "loading";
 
   return (
-    <header className="relative z-[1000] flex min-h-20 flex-wrap items-center justify-between gap-4 bg-gradient-to-r from-violet-900 to-purple-800 px-5 py-4 text-white shadow-md sm:px-8">
+    <header className="relative z-1000 flex min-h-20 flex-wrap items-center justify-between gap-4 bg-linear-to-r from-violet-900 to-purple-800 px-5 py-4 text-white shadow-md sm:px-8">
       <div className="flex items-center gap-4">
         <div className="relative flex items-center justify-center">
           <MapPin size={44} fill="white" stroke="white" strokeWidth={1.5} />
@@ -14,7 +14,7 @@ export default function Header({ status }) {
             size={12}
             fill="#4c1d95"
             stroke="#4c1d95"
-            className="absolute left-[16px] top-[11px]"
+            className="absolute left-16px top-11px"
           />
         </div>
 

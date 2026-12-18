@@ -29,7 +29,7 @@ function MapControls({ location }) {
   }
 
   return (
-    <div className="absolute right-5 top-5 z-[1000] flex flex-col gap-3">
+    <div className="absolute right-5 top-5 z-1000 flex flex-col gap-3">
       <div className="overflow-hidden rounded-xl bg-white shadow-lg">
         <button
           type="button"
@@ -65,7 +65,7 @@ function MapControls({ location }) {
 
 function WaitingLocation() {
   return (
-    <div className="pointer-events-none absolute inset-0 z-[500] flex items-center justify-center p-4">
+    <div className="pointer-events-none absolute inset-0 z-500 flex items-center justify-center p-4">
       <div className="flex max-w-sm items-center gap-4 rounded-2xl border border-white/70 bg-white/95 px-6 py-5 shadow-xl backdrop-blur-sm">
         <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-violet-100">
           <MapPin size={26} className="text-violet-800" fill="none" />
