@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Map from "./components/Map";
 
 function App() {
   const [location, setLocation] = useState(null);
@@ -72,6 +73,8 @@ function App() {
           ? "Atualizando..."
           : "Atualizar localização"}
       </button>
+
+      <Map location={location} />
 
       {error && <p>Erro: {error}</p>}
 
