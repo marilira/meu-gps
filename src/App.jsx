@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { RefreshCw, MapPin, Crosshair, Clock } from "lucide-react";
 
@@ -11,6 +10,7 @@ function App() {
   const [location, setLocation] = useState(null);
   const [status, setStatus] = useState("idle");
   const [error, setError] = useState("");
+  const [city, setCity] = useState("");
 
   function getLocation() {
     if (!navigator.geolocation) {
@@ -32,6 +32,33 @@ function App() {
           accuracy,
           updatedAt: new Date(),
         });
+
+        setCity("Buscando cidade...");
+
+        fetch(
+          `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}&accept-language=pt-BR`,
+        )
+          .then((response) => {
+            if (!response.ok) {
+              throw new Error("Erro ao buscar cidade");
+            }
+
+            return response.json();
+          })
+          .then((data) => {
+            const address = data.address;
+
+            const detectedCity =
+              address.city ||
+              address.town ||
+              address.village ||
+              address.municipality;
+
+            setCity(detectedCity || "Cidade não identificada");
+          })
+          .catch(() => {
+            setCity("Não foi possível identificar a cidade");
+          });
 
         setStatus("success");
       },
@@ -56,7 +83,7 @@ function App() {
         enableHighAccuracy: true,
         timeout: 10000,
         maximumAge: 0,
-      }
+      },
     );
   }
 
@@ -72,10 +99,7 @@ function App() {
         </div>
 
         <div className="absolute bottom-4 left-4 z-[500] w-[calc(100%-2rem)] max-w-md">
-          <GPSStatus
-            status={status}
-            error={error}
-          />
+          <GPSStatus status={status} error={error} />
         </div>
 
         <button
@@ -88,9 +112,7 @@ function App() {
             className={status === "loading" ? "animate-spin" : ""}
           />
           <span className="hidden sm:inline">
-            {status === "loading"
-              ? "Atualizando..."
-              : "Atualizar Localização"}
+            {status === "loading" ? "Atualizando..." : "Atualizar Localização"}
           </span>
           <span className="sm:hidden">Atualizar</span>
         </button>
@@ -102,7 +124,7 @@ function App() {
           <div>
             <p className="text-sm text-slate-600">Localização</p>
             <p className="font-semibold text-slate-900">
-              {location ? "Localização identificada" : "Aguardando GPS"}
+              {location ? city || "Cidade não identificada" : "Aguardando GPS"}
             </p>
           </div>
         </div>
@@ -112,9 +134,7 @@ function App() {
           <div>
             <p className="text-sm text-slate-600">Precisão</p>
             <p className="font-semibold text-slate-900">
-              {location
-                ? `± ${Math.round(location.accuracy)} metros`
-                : "--"}
+              {location ? `± ${Math.round(location.accuracy)} metros` : "--"}
             </p>
           </div>
         </div>
