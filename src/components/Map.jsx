@@ -1,3 +1,46 @@
+/*
+ * ARQUIVO: Map.jsx
+ *
+ * RESPONSABILIDADE:
+ * Renderiza e controla o mapa interativo da aplicação utilizando
+ * Leaflet e React Leaflet.
+ *
+ * FUNCIONALIDADES:
+ * - Exibe o mapa utilizando os mapas do OpenStreetMap.
+ * - Apresenta um marcador indicando a localização do usuário.
+ * - Desenha um círculo ao redor do marcador representando a
+ *   margem de precisão informada pela Geolocation API.
+ * - Atualiza o centro do mapa quando novas coordenadas são recebidas.
+ * - Disponibiliza controles personalizados para aumentar e diminuir
+ *   o zoom e centralizar novamente a localização.
+ * - Exibe uma mensagem enquanto a localização ainda não foi obtida.
+ *
+ * COMPONENTES E RECURSOS:
+ * - MapContainer: estrutura principal do mapa.
+ * - TileLayer: carrega as imagens cartográficas do OpenStreetMap.
+ * - Marker: representa a posição do usuário.
+ * - Circle: representa visualmente a precisão da localização.
+ * - useMap: permite acessar e controlar a instância do mapa.
+ * - MapUpdater: acompanha as mudanças nas coordenadas e atualiza
+ *   o centro do mapa.
+ * - MapControls: implementa os controles personalizados.
+ * - WaitingLocation: apresenta a mensagem inicial de espera.
+ *
+ * PROPS:
+ * - location: objeto recebido do App.jsx contendo latitude,
+ *   longitude e accuracy.
+ *
+ * MANUTENÇÃO:
+ * Alterações na aparência, nos controles, no marcador, no círculo
+ * de precisão, no zoom ou no comportamento de centralização devem
+ * ser feitas neste arquivo.
+ *
+ * OBSERVAÇÃO:
+ * O MapContainer não atualiza automaticamente seu centro quando
+ * recebe novas coordenadas. Por isso, o MapUpdater utiliza useMap()
+ * para controlar a instância do mapa.
+ */
+
 import { useEffect } from "react";
 import { MapContainer, TileLayer, Marker, Circle, useMap } from "react-leaflet";
 import { MapPin, Plus, Minus, Crosshair } from "lucide-react";

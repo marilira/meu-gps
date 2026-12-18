@@ -1,3 +1,39 @@
+/*
+ * ARQUIVO: App.jsx
+ *
+ * RESPONSABILIDADE:
+ * Componente principal da aplicação Meu GPS. Coordena os demais
+ * componentes, controla os estados da aplicação e gerencia a
+ * obtenção da localização do usuário.
+ *
+ * FUNCIONALIDADES:
+ * - Solicita a localização do usuário através da Geolocation API.
+ * - Armazena latitude, longitude, precisão e horário da atualização.
+ * - Controla os estados de carregamento, sucesso e erro.
+ * - Trata os possíveis erros retornados pela Geolocation API.
+ * - Consulta o serviço Nominatim para identificar a cidade
+ *   correspondente às coordenadas obtidas.
+ * - Distribui as informações de localização para os componentes.
+ * - Organiza a estrutura geral da interface, incluindo cabeçalho,
+ *   mapa, informações de localização e rodapé.
+ *
+ * ESTADOS PRINCIPAIS:
+ * - location: objeto com latitude, longitude, accuracy e updatedAt.
+ * - status: indica a situação da solicitação de localização.
+ * - error: armazena a mensagem de erro, quando houver.
+ * - city: armazena o nome da cidade identificada.
+ *
+ * APIs E SERVIÇOS:
+ * - Geolocation API: obtém as coordenadas do dispositivo.
+ * - Nominatim: converte coordenadas geográficas em informações
+ *   de endereço através de geocodificação reversa.
+ *
+ * MANUTENÇÃO:
+ * Modificações relacionadas à obtenção da localização, tratamento
+ * de erros, identificação da cidade e distribuição dos dados
+ * entre os componentes devem ser feitas neste arquivo.
+ */
+
 import { useState } from "react";
 import { RefreshCw, MapPin, Crosshair, Clock } from "lucide-react";
 

@@ -1,3 +1,33 @@
+/*
+ * ARQUIVO: Header.jsx
+ *
+ * RESPONSABILIDADE:
+ * Renderiza o cabeçalho da aplicação, apresentando a identidade
+ * visual do Meu GPS e o estado atual da localização.
+ *
+ * FUNCIONALIDADES:
+ * - Exibe o nome e a identidade visual da aplicação.
+ * - Apresenta uma breve descrição do projeto.
+ * - Exibe um indicador visual do estado do GPS.
+ *
+ * PROPS:
+ * - status: recebe o estado atual da solicitação de localização.
+ *
+ * ESTADOS EXIBIDOS:
+ * - idle: GPS inativo, aguardando solicitação.
+ * - loading: localização sendo obtida.
+ * - success: localização obtida com sucesso.
+ * - error: não foi possível obter a localização.
+ *
+ * MANUTENÇÃO:
+ * Modificações no título, ícones, cores, disposição dos elementos
+ * e indicador de status devem ser feitas neste arquivo.
+ *
+ * OBSERVAÇÃO:
+ * Este componente é responsável apenas pela apresentação visual.
+ * A lógica de obtenção da localização permanece no App.jsx.
+ */
+
 import { MapPin, Circle } from "lucide-react";
 
 export default function Header({ status }) {

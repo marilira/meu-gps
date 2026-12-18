@@ -1,3 +1,34 @@
+/*
+ * ARQUIVO: LocationInfo.jsx
+ *
+ * RESPONSABILIDADE:
+ * Exibe as informações geográficas da localização obtida pelo
+ * dispositivo.
+ *
+ * INFORMAÇÕES APRESENTADAS:
+ * - Latitude: coordenada geográfica norte-sul.
+ * - Longitude: coordenada geográfica leste-oeste.
+ * - Precisão: margem de erro aproximada informada pelo navegador,
+ *   representada em metros.
+ *
+ * PROPS:
+ * - location: objeto recebido do App.jsx contendo latitude,
+ *   longitude e accuracy.
+ *
+ * COMPORTAMENTO:
+ * Enquanto não existe uma localização disponível, apresenta
+ * valores temporários indicando que os dados ainda não foram obtidos.
+ *
+ * MANUTENÇÃO:
+ * Modificações na apresentação das coordenadas, precisão,
+ * formatação numérica, ícones e organização das informações
+ * devem ser feitas neste arquivo.
+ *
+ * OBSERVAÇÃO:
+ * Este componente não solicita nem calcula a localização.
+ * Apenas apresenta os dados recebidos através das props.
+ */
+
 import { MapPin } from "lucide-react";
 
 export default function LocationInfo({ location }) {

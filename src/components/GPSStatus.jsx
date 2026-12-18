@@ -1,3 +1,35 @@
+/*
+ * ARQUIVO: GPSStatus.jsx
+ *
+ * RESPONSABILIDADE:
+ * Apresenta informações sobre o estado atual da obtenção
+ * da localização do usuário.
+ *
+ * FUNCIONALIDADES:
+ * - Informa quando o aplicativo está aguardando uma localização.
+ * - Indica quando uma solicitação está em andamento.
+ * - Confirma quando a localização foi obtida com sucesso.
+ * - Apresenta mensagens de erro quando a solicitação falha.
+ *
+ * PROPS:
+ * - status: estado atual da solicitação de localização.
+ * - error: mensagem de erro recebida do App.jsx.
+ *
+ * ESTADOS TRATADOS:
+ * - idle: aguardando solicitação.
+ * - loading: obtendo localização.
+ * - success: localização obtida.
+ * - error: falha na obtenção da localização.
+ *
+ * MANUTENÇÃO:
+ * Modificações nas mensagens, ícones, cores e indicadores visuais
+ * de status devem ser feitas neste arquivo.
+ *
+ * OBSERVAÇÃO:
+ * O componente não controla a Geolocation API. Ele apenas
+ * apresenta visualmente o resultado da lógica do App.jsx.
+ */
+
 import { Radio, CircleCheck, CircleAlert, LoaderCircle } from "lucide-react";
 
 export default function GPSStatus({ status, error }) {
